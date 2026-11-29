@@ -52,19 +52,21 @@
 - **Inference tested on Colab GPU** — real-world edge deployment (Jetson, in-vehicle compute) not benchmarked
 
 ### Live Demo
- Platform | URL | Purpose |
-|---|---|---|
-| Ultralytics Platform | https://platform.ultralytics.com/ | Visual demo — upload image, see detections ✅ |
-| Ultralytics Inference API | https://predict-69e551e576657ed89ece-dproatj77a-wn.a.run.app | Ultralytics hosted inference endpoint ✅ |
-| Cloud Run API | https://waymo-perception-725477696855.us-central1.run.app | Production REST API ✅ |
+
+| Platform | URL | Purpose |
+|----------|-----|---------|
+| Cloud Run API | https://waymo-perception-722821412990.us-central1.run.app/docs | Interactive REST API (Swagger UI) |
+
+> The first request after a quiet period may take 20–40 seconds while the model loads.
+
 ### API Usage
 ```bash
 # Health check
-curl https://waymo-perception-725477696855.us-central1.run.app/
+curl https://waymo-perception-722821412990.us-central1.run.app/api/v1/health
 
-# Detect objects in image
+# Detect objects in an image
 curl -X POST \
-  https://waymo-perception-725477696855.us-central1.run.app/detect \
+  https://waymo-perception-722821412990.us-central1.run.app/api/v1/predict \
   -F "file=@your_image.jpg"
 ```
 
